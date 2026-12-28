@@ -17,10 +17,10 @@ constructor set() is therefore a no-op. ServerPlayer keeps going through the
 Bukkit scaled-health path untouched.
 
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index a630d7c4c1b0014c0dc1f9a518a728308ad9d8a5..841165e5fece664b115a790c99dfbdd042df1e7b 100644
+index a6f74050ec1758447f8c2126d12a277a23cb1cae..0455acba572bd5271598c286b372a7d98bbcef06 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -1428,13 +1428,21 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -1431,13 +1431,21 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          }
      }
  
@@ -43,7 +43,7 @@ index a630d7c4c1b0014c0dc1f9a518a728308ad9d8a5..841165e5fece664b115a790c99dfbdd0
      }
  
      // Paper start - Check for NaN
-@@ -4484,6 +4492,11 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -4486,6 +4494,11 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
      @Override
      public void onSyncedDataUpdated(final EntityDataAccessor<?> accessor) {
          super.onSyncedDataUpdated(accessor);

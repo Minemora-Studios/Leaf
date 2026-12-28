@@ -9,10 +9,10 @@ Purpur's villager search-radius options only cover AcquirePoi and the nearest
 bed sensor, not this behaviour. Defaults to vanilla's 48.
 
 diff --git a/net/minecraft/world/entity/ai/behavior/SetClosestHomeAsWalkTarget.java b/net/minecraft/world/entity/ai/behavior/SetClosestHomeAsWalkTarget.java
-index 4ba8f4502d258a72a2e6e2c62c31b59e5e8d4f49..1b20afbda51bb9ee91dbd7dbd59fd315ee3968c8 100644
+index 308b33092970681e0114d1d15c96db38470c540e..fe4a82353b0f554c8702f0e74984ea75cdc6a047 100644
 --- a/net/minecraft/world/entity/ai/behavior/SetClosestHomeAsWalkTarget.java
 +++ b/net/minecraft/world/entity/ai/behavior/SetClosestHomeAsWalkTarget.java
-@@ -66,8 +66,9 @@ public class SetClosestHomeAsWalkTarget {
+@@ -69,8 +69,9 @@ public class SetClosestHomeAsWalkTarget {
                              return false;
                          }
                          PoiManager poiManager = level.getPoiManager();
@@ -23,7 +23,7 @@ index 4ba8f4502d258a72a2e6e2c62c31b59e5e8d4f49..1b20afbda51bb9ee91dbd7dbd59fd315
                          );
                          if (!closest.isEmpty() && !(closest.get().distSqr(body.blockPosition()) <= OK_DISTANCE_SQR)) {
                              MutableInt triedCount = new MutableInt(0);
-@@ -87,7 +88,7 @@ public class SetClosestHomeAsWalkTarget {
+@@ -90,7 +91,7 @@ public class SetClosestHomeAsWalkTarget {
                              };
                              // Leaf start - Re-route SetClosestHomeAsWalkTarget's poi finding to paper's faster logic
                              java.util.List<Pair<Holder<PoiType>, BlockPos>> pois = new java.util.ArrayList<>();

@@ -5,10 +5,10 @@ Subject: [PATCH] Minemora Patch
 
 
 diff --git a/ca/spottedleaf/moonrise/patches/chunk_system/scheduling/ChunkHolderManager.java b/ca/spottedleaf/moonrise/patches/chunk_system/scheduling/ChunkHolderManager.java
-index 4c028e589a7c2034d18936e6fe24ef4ac65c2434..cd53f4d4825961892a733732fb98380ed173d684 100644
+index bcc9d940586c80602c61dfa421073df55547f594..c7b0d7e40fe5c7fd2be88f3a626cf59c152eec40 100644
 --- a/ca/spottedleaf/moonrise/patches/chunk_system/scheduling/ChunkHolderManager.java
 +++ b/ca/spottedleaf/moonrise/patches/chunk_system/scheduling/ChunkHolderManager.java
-@@ -112,6 +112,9 @@ public final class ChunkHolderManager {
+@@ -113,6 +113,9 @@ public final class ChunkHolderManager {
      // mapping of counter id -> (mapping of pos->count)
      private final ConcurrentChainedLong2ReferenceHashTable<ConcurrentChainedLong2LongHashTable> ticketCounters = ConcurrentChainedLong2ReferenceHashTable.createWithCapacity(ConcurrentChainedLong2ReferenceHashTable.defaultCapacity(), 0.5f);
  
@@ -18,7 +18,7 @@ index 4c028e589a7c2034d18936e6fe24ef4ac65c2434..cd53f4d4825961892a733732fb98380e
      public ChunkHolderManager(final ServerLevel world, final ChunkTaskScheduler taskScheduler) {
          this.world = world;
          this.taskScheduler = taskScheduler;
-@@ -1248,10 +1251,10 @@ public final class ChunkHolderManager {
+@@ -1249,10 +1252,10 @@ public final class ChunkHolderManager {
          // We do need to process updates here so that any addTicket that is synchronised before this call does not go missed.
          this.processTicketUpdates();
  
@@ -71,10 +71,10 @@ index 30ad3b38b329fb8118ca3ce39f5959bc09c4540f..413fb87a4e1b99f72595647d347a3905
                  player.getTabListDisplayName(),
                  player.isModelPartShown(PlayerModelPart.HAT),
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 7c73f5373d741c5703fff7f5e6eb66d6916b6d8f..0bc1854ec5945dfad94d2b31d7abb78917db5158 100644
+index 20ba4134c19e391895182837c725313a36df2050..90877cb842cc15fbcaa28feaef219a2ce4d2eb51 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
-@@ -3617,4 +3617,11 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -3463,4 +3463,11 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
          return globalTemptationLookup;
      }
      // Paper end - optimise temptation lookups
@@ -87,7 +87,7 @@ index 7c73f5373d741c5703fff7f5e6eb66d6916b6d8f..0bc1854ec5945dfad94d2b31d7abb789
 +
  }
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index a9e39e90216a057fc2ea3f2650bb78f81f790a80..9a977eb736f46756fada7d7f4d4564f5fdca37dd 100644
+index 5a7a285f8b094cd9161b372f11747cbc502bf127..f3e2dc6fec108a5c14be563f49ec895db50cc7ff 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
 @@ -457,6 +457,12 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
@@ -127,7 +127,7 @@ index a9e39e90216a057fc2ea3f2650bb78f81f790a80..9a977eb736f46756fada7d7f4d4564f5
      @Override
      public BlockPos adjustSpawnLocation(final ServerLevel level, final BlockPos spawnSuggestion) {
          CompletableFuture<Vec3> future = PlayerSpawnFinder.findSpawn(level, spawnSuggestion);
-@@ -2571,6 +2594,9 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -2569,6 +2592,9 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
      }
  
      public void sendSystemMessage(final Component message, final boolean overlay) {
@@ -137,7 +137,7 @@ index a9e39e90216a057fc2ea3f2650bb78f81f790a80..9a977eb736f46756fada7d7f4d4564f5
          if (this.acceptsSystemMessages(overlay)) {
              this.connection
                  .send(
-@@ -2598,6 +2624,9 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -2596,6 +2622,9 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
          this.sendChatMessage(message, filtered, chatType, null);
      }
      public void sendChatMessage(final OutgoingChatMessage message, final boolean filtered, final ChatType.Bound chatType, @Nullable Component unsigned) {
@@ -148,10 +148,10 @@ index a9e39e90216a057fc2ea3f2650bb78f81f790a80..9a977eb736f46756fada7d7f4d4564f5
          if (this.acceptsChatMessages()) {
              message.sendToPlayer(this, filtered, chatType, unsigned); // Paper
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 4c3d981d1d6a63cafe4b8350ad527cb81f9b8d1f..87048b7a7739d090f75bb3b5b8484814f3bcc251 100644
+index 0afc342f69a23a3fcfb8aab63b90b64d973c2f92..8d958644d6d488053aa98fb1801dbd216f608e08 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -2736,8 +2736,9 @@ public class ServerGamePacketListenerImpl
+@@ -2748,8 +2748,9 @@ public class ServerGamePacketListenerImpl
                  LastSeenMessages result = this.lastSeenMessages.applyUpdate(update);
                  var10000 = Optional.of(result);
              } catch (LastSeenMessagesValidator.ValidationException e) {
@@ -163,7 +163,7 @@ index 4c3d981d1d6a63cafe4b8350ad527cb81f9b8d1f..87048b7a7739d090f75bb3b5b8484814
                  return Optional.empty();
              }
  
-@@ -2848,8 +2849,9 @@ public class ServerGamePacketListenerImpl
+@@ -2860,8 +2861,9 @@ public class ServerGamePacketListenerImpl
              try {
                  this.lastSeenMessages.applyOffset(packet.offset());
              } catch (LastSeenMessagesValidator.ValidationException e) {
@@ -175,7 +175,7 @@ index 4c3d981d1d6a63cafe4b8350ad527cb81f9b8d1f..87048b7a7739d090f75bb3b5b8484814
              }
          }
      }
-@@ -2969,6 +2971,10 @@ public class ServerGamePacketListenerImpl
+@@ -2981,6 +2983,10 @@ public class ServerGamePacketListenerImpl
          }
          // Leaf end - Mirai - Configurable chat message signatures
          // CraftBukkit end
@@ -215,10 +215,10 @@ index 87efdfcebb3a622d92e809d894a14ba0c037b29d..19cd2ff728473e20a9ce095ade2ecf06
      public double getFluidHeight(final TagKey<Fluid> fluid) {
          double height = 0.0;
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index e1a8bed3e9489ea579fc10e9c2f45e77b2521b7c..a630d7c4c1b0014c0dc1f9a518a728308ad9d8a5 100644
+index 01e271f11f24cf2c2ce5fecb532c80f8e69a7ddf..a6f74050ec1758447f8c2126d12a277a23cb1cae 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -2997,6 +2997,11 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -2999,6 +2999,11 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          return this.equipment.get(slot);
      }
  
@@ -231,7 +231,7 @@ index e1a8bed3e9489ea579fc10e9c2f45e77b2521b7c..a630d7c4c1b0014c0dc1f9a518a72830
          // Paper start
          this.setItemSlot(slot, itemStack, false);
 diff --git a/net/minecraft/world/entity/Mob.java b/net/minecraft/world/entity/Mob.java
-index 1add5ca9829a07f09fde4bc4eb0964e9103612b1..cd6f01b87b06397e936b5da01adcad592d8727af 100644
+index 930bdfaf53aaf278063f470594868987634b9fe8..a5193dd19c9dc5eb0be69695e8aaab41b5b9f6df 100644
 --- a/net/minecraft/world/entity/Mob.java
 +++ b/net/minecraft/world/entity/Mob.java
 @@ -140,7 +140,7 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs

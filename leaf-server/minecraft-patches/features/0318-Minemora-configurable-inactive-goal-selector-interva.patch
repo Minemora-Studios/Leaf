@@ -9,7 +9,7 @@ This makes the divisor configurable, defaulting to Paper's 3, so behaviour is
 unchanged until the value is raised.
 
 diff --git a/net/minecraft/world/entity/ai/goal/GoalSelector.java b/net/minecraft/world/entity/ai/goal/GoalSelector.java
-index 7bb75f4ff6307190952eb97743497421db9f9d4b..f5a7f1aa5245fa4f46d7d089e67703c46e128feb 100644
+index 763bdf5f736f433279ace2afe8f8d4435e48ab42..db89b0eb4e298a72bb7107d49e7a78e39b9853e2 100644
 --- a/net/minecraft/world/entity/ai/goal/GoalSelector.java
 +++ b/net/minecraft/world/entity/ai/goal/GoalSelector.java
 @@ -51,7 +51,10 @@ public class GoalSelector {
